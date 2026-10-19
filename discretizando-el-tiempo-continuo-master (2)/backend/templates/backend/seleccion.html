@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de personajes</title>
+    <link rel="stylesheet" href="{% static 'backend/css/seleccion.css' %}">
+</head>
+<body>
+    <main class="contenedor">
+        <h1 class="titulo">Selección de personajes</h1>
+
+        <!-- Mensaje de feedback (cargando / error / seleccion ok) -->
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite">Cargando personajes...</p>
+
+        <!-- Aqui el JS inserta las tarjetas que vienen del endpoint GET -->
+        <section id="lista-personajes" class="lista-personajes"></section>
+
+        <!-- Boton pa inicar el juego, parte deshabilitado hasta que elijan personaje -->
+        <div class="acciones">
+            <button type="button" id="btn-iniciar" class="boton-iniciar" disabled>Iniciar Juego</button>
+        </div>
+    </main>
+
+    <!-- Plantilla de una tarjeta: el JS la clona por cada personaje -->
+    <template id="tpl-tarjeta">
+        <article class="tarjeta">
+            <h2 class="tarjeta__nombre"></h2>
+            <div class="tarjeta__imagen-wrap">
+                <img class="tarjeta__imagen" alt="">
+            </div>
+            <button type="button" class="tarjeta__boton">Seleccionar</button>
+        </article>
+    </template>
+
+    <script>
+        // URLs generadas por Django para no dejarlas "hardcodeadas" en el JS
+        const URL_LISTAR = "{% url 'listar_personajes' %}";
+        const URL_SELECCIONAR = "{% url 'seleccionar_personaje' %}";
+        const URL_INICIAR = "{% url 'iniciar_juego' %}";
+    </script>
+    <script src="{% static 'backend/js/seleccion.js' %}"></script>
+</body>
+</html>

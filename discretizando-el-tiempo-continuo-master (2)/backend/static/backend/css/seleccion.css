@@ -1,0 +1,181 @@
+/* ==========================================================
+   Tarea 2 - Seleccion de personajes
+   Estilo basado en el mockup: tarjetas blancas con borde negro,
+   esquinas redondeadas, sombra suave y boton negro.
+   ========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Contenedor centrado */
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.titulo {
+    font-size: 2.2rem;
+    margin: 0 0 0.5rem;
+}
+
+/* Mensaje de feedback */
+.mensaje {
+    min-height: 1.5rem;
+    margin: 0 0 1.5rem;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.mensaje--ok {
+    color: #1b7a34;
+    font-weight: 600;
+}
+
+.mensaje--error {
+    color: #b3261e;
+    font-weight: 600;
+}
+
+/* Grilla de tarjetas: se acomoda sola segun el ancho de pantalla */
+.lista-personajes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* Tarjeta */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 360px;
+    padding: 1.5rem 1.25rem;
+    background: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Tarjeta del personaje elegido */
+.tarjeta--seleccionada {
+    border-color: #1b7a34;
+    box-shadow: 0 0 0 4px rgba(27, 122, 52, 0.25), 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta__nombre {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.tarjeta__imagen-wrap {
+    width: 170px;
+    height: 170px;
+    margin: 1.5rem 0;
+}
+
+.tarjeta__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Boton negro como en el mockup */
+.tarjeta__boton {
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    background: #000000;
+    color: #ffffff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.tarjeta__boton:hover {
+    background: #333333;
+}
+
+.tarjeta__boton:active {
+    transform: scale(0.96);
+}
+
+.tarjeta__boton:disabled {
+    background: #888888;
+    cursor: wait;
+}
+
+.tarjeta--seleccionada .tarjeta__boton {
+    background: #1b7a34;
+}
+
+/* ---------- Boton principal "Iniciar Juego" ---------- */
+.acciones {
+    margin-top: 2.5rem;
+}
+
+.boton-iniciar {
+    padding: 0.9rem 2.6rem;
+    border: 2px solid #000000;
+    border-radius: 12px;
+    background: #1b7a34;
+    color: #ffffff;
+    font-family: system-ui, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 0 #000000;  /* efecto de boton "3D" tipo arcade */
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.boton-iniciar:hover:not(:disabled) {
+    background: #239443;
+}
+
+/* al apretarlo se "hunde" */
+.boton-iniciar:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #000000;
+}
+
+/* deshabilitado mientras no hay personaje elejido */
+.boton-iniciar:disabled {
+    background: #c7c7c7;
+    border-color: #9a9a9a;
+    color: #6b6b6b;
+    box-shadow: 0 4px 0 #9a9a9a;
+    cursor: not-allowed;
+}
+
+/* Pantallas chicas: una tarjeta por fila */
+@media (max-width: 520px) {
+    .titulo {
+        font-size: 1.7rem;
+    }
+
+    .lista-personajes {
+        grid-template-columns: minmax(0, 300px);
+    }
+}

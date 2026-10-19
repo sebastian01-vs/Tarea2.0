@@ -1,0 +1,21 @@
+Profesor Buenas Tardes.
+Respecto a mi Tarea 2 tengo que mencionarle 2 puntos de cambio para favorecer mi tarea y modificaciones del juego respecto al "settings";
+
+1°En "Setings.py" en las lineas 76 a 88 implemente algunos cambios con ayuda de la IA y reddit, mplemente una validación con socket para que el proyecto detecte automáticamente si está corriendo dentro de Docker o desde la terminal con "localhost". Hice esto para que el proyecto se pueda probar en dos modalidades sin tener que editar el archivo manualmente:
+
+	1° el DB Y API de docker activados y solo ejecutar el "python
+	   juego_v1.py" en la terminal para ejecutar el juego. Con esta
+	   configuracion algunas funciones del POST sobre las funciones de
+	   "Inicar Juego" NO funciona
+	   
+	2° El DB de docker activado y en la terminal iniciar "python
+	   manage.py runserver", Con esta confg podra usar las funciones de
+	   "inicar juego" directamente desde la seccion de escoger personaje.
+
+2° Scipt de personajes:
+	1° Para poblar la base de datos (Punto 7), cree:
+	   seed_personajes
+
+
+
+Cristian Vega
