@@ -7,8 +7,10 @@ Respecto a mi Tarea 2 tengo que mencionarle 2 puntos de cambio para favorecer mi
 	   juego_v1.py" en la terminal para ejecutar el juego. Con esta
 	   configuracion algunas funciones del POST sobre las funciones de
 	   "Inicar Juego" NO funciona
-	   
-	2° El DB de docker activado y en la terminal iniciar "python
+	
+   
+La mejor opcion:
+	2° El "DB" de docker activado y en la terminal iniciar "python
 	   manage.py runserver", Con esta confg podra usar las funciones de
 	   "inicar juego" directamente desde la seccion de escoger personaje.
 
